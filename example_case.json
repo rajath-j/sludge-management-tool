@@ -1,0 +1,50 @@
+{
+  "case_name": "Example: 50 MLD activated-sludge STP (hypothetical city)",
+  "flow_mld": 50.0,
+  "kg_ds_per_ml": 250.0,
+  "ds_override": 0.0,
+  "status": "Raw (undigested)",
+  "ds_percent": 20.0,
+  "vs_fraction": 0.7,
+  "metals": {
+    "Arsenic (As)": 6.0,
+    "Cadmium (Cd)": 2.5,
+    "Chromium (Cr)": 45.0,
+    "Copper (Cu)": 220.0,
+    "Mercury (Hg)": 0.1,
+    "Nickel (Ni)": 35.0,
+    "Lead (Pb)": 60.0,
+    "Zinc (Zn)": 800.0
+  },
+  "land_available_m2": 20000.0,
+  "farmland_nearby": true,
+  "cement_kiln": true,
+  "landfill": true,
+  "high_rain_or_shallow_gw": false,
+  "homes_within_500m": false,
+  "budget_per_t_ds": 6000.0,
+  "weights": {
+    "Cost": 25,
+    "GHG emissions": 20,
+    "Resource recovery": 20,
+    "Health & safety": 15,
+    "Land need": 10,
+    "Simplicity": 10
+  },
+  "assumptions": {
+    "elec_price": 7.0,
+    "heat_price": 1.5,
+    "grid_ef": 0.71,
+    "heat_ef": 0.34,
+    "drying_kwh_per_kg": 0.9,
+    "latent_kwh_per_kg": 0.63,
+    "vs_cv_mj": 23.0,
+    "vs_destruction": 0.5,
+    "biogas_m3_per_kg_vs": 0.9,
+    "biogas_kwh_per_m3": 6.0,
+    "chp_eff": 0.35,
+    "incin_eff": 0.2,
+    "biochar_c": 0.3,
+    "biochar_stable": 0.8
+  }
+}
