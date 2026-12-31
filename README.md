@@ -12,11 +12,16 @@ Python 3.9 or newer is needed. The app runs without any extra packages; these tw
 python3 -m pip install matplotlib openpyxl
 ```
 
-Run all commands from this folder. On Windows, type `python` instead of `python3`.
+Download the project and open its folder:
 
 ```
-cd ~/Desktop/evs
+git clone https://github.com/rajath-j/sludge-management-tool.git
+cd sludge-management-tool
 ```
+
+Without git, use **Code > Download ZIP** on the GitHub page, unzip it, and open a terminal in that folder.
+
+Run all commands from this folder. On Windows, type `python` instead of `python3`.
 
 ## Run the demo
 
@@ -38,9 +43,21 @@ The app opens with the example case (a 50 MLD plant) already filled in.
 
 4. **Export.** Use "Export CSV" or "Export Excel" to save the results.
 
-## If the app window does not open
+## If the app window is blank or does not open
 
-This prints the same comparison as text in the terminal:
+On a Mac, a blank window means the app is running on the built-in Python, which has an outdated Tk (8.5). Check the version with:
+
+```
+python3 -c "import tkinter; print(tkinter.TkVersion)"
+```
+
+If it prints 8.5, use a Python with Tk 8.6 or newer, from python.org or Anaconda. With Anaconda installed in the home folder:
+
+```
+~/anaconda3/bin/python3 sludge_tool.py
+```
+
+If the window still does not open, this prints the same comparison as text in the terminal:
 
 ```
 python3 sludge_tool.py --cli
