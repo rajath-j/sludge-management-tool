@@ -40,8 +40,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import glob
 import json
 import math
+import os
+import shutil
+import subprocess
 import sys
 from dataclasses import dataclass, asdict, field
 
@@ -472,6 +476,52 @@ def print_report(case: CaseInput, q: dict, rows: list[dict]) -> None:
 # 4. Desktop app (Tkinter)
 # ---------------------------------------------------------------------------
 
+def tk_works() -> bool:
+    """False if Tkinter is missing, or is the old macOS Tk 8.5 that draws a blank window."""
+    try:
+        import tkinter
+    except ImportError:
+        return False
+    return sys.platform != "darwin" or tkinter.TkVersion >= 8.6
+
+
+def find_gui_python() -> str | None:
+    """Look for another Python on this Mac with Tk 8.6+, preferring one that has the optional extras."""
+    home = os.path.expanduser("~")
+    paths = [shutil.which("python3"), shutil.which("python")]
+    for pattern in (home + "/*conda3/bin/python3", "/opt/*conda3/bin/python3",
+                    "/Library/Frameworks/Python.framework/Versions/3*/bin/python3",
+                    "/opt/homebrew/bin/python3", "/usr/local/bin/python3",
+                    home + "/*conda3/envs/*/bin/python3"):
+        paths += sorted(glob.glob(pattern), reverse=True)
+    check = ("import tkinter, importlib.util as u; "
+             "print(tkinter.TkVersion, sum(u.find_spec(m) is not None for m in ('matplotlib', 'openpyxl')))")
+    best, best_extras = None, -1
+    for path in dict.fromkeys(p for p in paths if p):
+        try:
+            out = subprocess.run([path, "-c", check], capture_output=True, text=True, timeout=15)
+            version, extras = out.stdout.split()
+            if float(version) >= 8.6 and int(extras) > best_extras:
+                best, best_extras = path, int(extras)
+        except (OSError, ValueError, subprocess.SubprocessError):
+            continue
+        if best_extras == 2:
+            break
+    return best
+
+
+def ensure_working_tk() -> None:
+    """On a Mac without a usable Tk, restart this script with a Python that has one."""
+    if sys.platform != "darwin" or tk_works():
+        return
+    python = None if os.environ.get("SLUDGE_TOOL_RESTARTED") else find_gui_python()
+    if not python:
+        raise RuntimeError("this Python has no working Tk; install Python from python.org")
+    print(f"This Python cannot draw the app window, so restarting with {python}", file=sys.stderr, flush=True)
+    os.environ["SLUDGE_TOOL_RESTARTED"] = "1"
+    os.execv(python, [python, os.path.abspath(__file__)] + sys.argv[1:])
+
+
 def run_gui(case: CaseInput, assume: Assumptions) -> None:
     import tkinter as tk
     from tkinter import ttk, messagebox, filedialog
@@ -712,6 +762,7 @@ def main(argv=None):
             return
         if not args.cli and not args.csv:
             try:
+                ensure_working_tk()
                 run_gui(case, assume)
                 return
             except Exception as e:  # Tkinter missing, no display ...

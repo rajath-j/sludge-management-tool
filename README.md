@@ -45,17 +45,7 @@ The app opens with the example case (a 50 MLD plant) already filled in.
 
 ## If the app window is blank or does not open
 
-On a Mac, a blank window means the app is running on the built-in Python, which has an outdated Tk (8.5). Check the version with:
-
-```
-python3 -c "import tkinter; print(tkinter.TkVersion)"
-```
-
-If it prints 8.5, use a Python with Tk 8.6 or newer, from python.org or Anaconda. With Anaconda installed in the home folder:
-
-```
-~/anaconda3/bin/python3 sludge_tool.py
-```
+The Python built into macOS has an outdated Tk (8.5) that draws a blank window. The app detects this and restarts itself with another installed Python that has Tk 8.6 or newer, such as Anaconda. If it finds none, it prints the text report instead; installing Python from python.org fixes that.
 
 If the window still does not open, this prints the same comparison as text in the terminal:
 
